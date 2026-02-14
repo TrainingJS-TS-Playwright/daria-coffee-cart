@@ -1,4 +1,4 @@
-import { Locator, Page } from '@playwright/test';
+import { Locator, Page, expect } from '@playwright/test';
 import { CoffeeCardComponent } from '../component/CoffeCardComponent';
 import { BasePage } from './basePage';
 
@@ -17,30 +17,13 @@ export class MenuPage extends BasePage {
     }
 
     async navigate(): Promise<void> {
-        await this.page.goto('https://coffee-cart.app');
+        await this.page.goto('/');
     }
-
 
     async getCupByName(name: string): Promise<CoffeeCardComponent> {
-        const cups = await this.getCupsLocator();
-        for (const cup of cups) {
-            const currentName = await cup.getName();
-            if (currentName.trim() === name.trim()) {
-                return cup;
-            }
-        }
-        throw new Error(`Coffee with name "${name}" not found on the menu!`);
-    }
-
-
-    async getCupsLocator(): Promise<Array<CoffeeCardComponent>> {
-        this.cupsLocator = [];
-        const locators = await this.page.locator('.cup').all();
-        for (let locator of locators) {
-            const cup = new CoffeeCardComponent(locator);
-            this.cupsLocator.push(cup);
-        }
-        return this.cupsLocator;
+        const cupLocator = this.page.locator('ul').filter({ hasText: name }).locator('li').filter({ hasText: name });
+        await expect(cupLocator.first()).toBeVisible();
+        return new CoffeeCardComponent(cupLocator.first());
     }
 
     async getTotal(): Promise<String> {

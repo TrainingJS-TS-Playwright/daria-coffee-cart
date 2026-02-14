@@ -12,11 +12,15 @@ export class CoffeeCardComponent {
         this.cup =rootElement
     }
     async getName(): Promise<string> {
-        const fullText = await this.name.innerText();
-        const costText = await this.cost.innerText();
-        const nameText = fullText.replace(costText, '').trim();
-        return nameText;
-    }
+        console.log('got name!');
+    const fullText = await this.rootElement.locator('h4').innerText();
+    const nameText = fullText.split('$')[0].trim();
+    
+    console.log(`Name: [${nameText}]`);
+    return nameText;
+}
+
+
     async getCost(): Promise<string> {
         return this.cost.innerText();
     }

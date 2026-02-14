@@ -3,8 +3,6 @@ import { BasePage } from './basePage';
 
 export class CarPage extends BasePage {
 
-
-
     constructor(page: Page) {
         super(page);
     }
@@ -17,6 +15,10 @@ export class CarPage extends BasePage {
 
         const itemRow = this.page.locator('.list-item').filter({ hasText: itemName });
         await itemRow.locator('button.delete').click();
+    }
+
+    async addOneMore(itemName: string) {
+        await this.page.getByRole('button', { name: `Add one ${itemName}` }).click();
     }
 
     async getItemsCount(): Promise<number> {
@@ -39,7 +41,7 @@ export class CarPage extends BasePage {
 
 
     async submitOrder(): Promise<void> {
-        await this.page.locator('button.pay').click();
+        await this.page.locator('#submit-payment').click();
     }
 
     async verifySuccessMessage(): Promise<void> {

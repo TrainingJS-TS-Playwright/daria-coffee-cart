@@ -1,4 +1,4 @@
-import { Page , Locator} from "@playwright/test";
+import { Page, Locator } from "@playwright/test";
 import { expect } from "../fixtures/fixturePage";
 
 
@@ -39,12 +39,6 @@ export abstract class BasePage {
         await expect(this.gitHubLink).toHaveClass(/router-link-active/);
         await expect(this.menuLink).not.toHaveClass(/router-link-active/);
         await expect(this.cartLink).not.toHaveClass(/router-link-active/);
-    }
-
-    async getCartCount(): Promise<number> {
-        const countText = await this.cartLink.innerText();
-        const match = countText.match(/\d+/);
-        return match ? parseInt(match[0]) : 0;
     }
 
     abstract navigate(): Promise<void>;
