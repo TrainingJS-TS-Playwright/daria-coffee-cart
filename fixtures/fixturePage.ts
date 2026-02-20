@@ -24,7 +24,7 @@ export const test = baseTest.extend<FixturesPage>({
     gitHubPage: async ({page}, use) => {
         const gitHubPage = new GitHubPage(page);
         await use (gitHubPage);
-    }
+    },
 
 });
 export const expect = baseExpect;

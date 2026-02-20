@@ -1,10 +1,23 @@
-import { Page, expect } from '@playwright/test';
+import { Locator, Page, expect } from '@playwright/test';
 import { BasePage } from './basePage';
+import { CartItem } from '../component/CardItem';
 
 export class CarPage extends BasePage {
 
+    protected cartItems: Locator;
+
     constructor(page: Page) {
         super(page);
+        this.cartItems = this.page.locator('//*[@id="app"]/div[2]/div/ul/li[@class="list-item"]');
+    }
+
+    async getCartItems(): Promise<CartItem[]> {
+        const items: CartItem[] = [];
+        const count = await this.cartItems.count();
+        for (let i = 0; i < count; i++) {
+            items.push(new CartItem(this.cartItems.nth(i)));
+        }
+        return items;
     }
 
     async navigate(): Promise<void> {
@@ -51,4 +64,12 @@ export class CarPage extends BasePage {
         await expect(successMessage).toHaveText("Thanks for your purchase. Please check your email for payment.");
     }
 
+    async getItemByName(name: string): Promise<Locator> {
+        return this.page.locator('.list-item').filter({ hasText: name });
+    }
+
+    async clickPayButton(): Promise<void> {
+    
+       await this.page.locator('button.pay').click();
+    }
 }
